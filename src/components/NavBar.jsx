@@ -1,10 +1,11 @@
-
 import { useState } from "react";
-import { Globe, Menu, X } from "lucide-react";
-import Logo from '../assets/Logo.png'
+import { MessageCircle, Menu, X } from "lucide-react";
+import Logo from "../assets/Logo.png";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const whatsappLink = "https://wa.me/917373114666";
 
   const navLinks = [
     { name: "Product Tour", href: "#product-tour" },
@@ -37,18 +38,23 @@ const Navbar = () => {
             <a
               key={link.name}
               href={link.href}
-              className="whitespace-nowrap text-[15px] font-semibold text-[#176447] transition-colors hover:text-[#e87524]"
+              className="whitespace-nowrap text-[15px] font-medium text-[#176447] transition-colors hover:text-[#e87524]"
             >
               {link.name}
             </a>
           ))}
         </div>
 
-        {/* Language Button */}
-        <button className="hidden items-center gap-2 rounded-full border border-[#e76d13] bg-[#ff922e] px-4 py-2 text-[15px] font-bold text-[#252015] shadow-[0_3px_0_#d66a16] transition hover:bg-[#ff831b] lg:flex">
-          <Globe size={17} />
-          தமிழ்
-        </button>
+        {/* Desktop WhatsApp Button */}
+        <a
+          href={whatsappLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden items-center gap-2 rounded-full border border-[#e76d13] bg-[#ff922e] px-4 py-2 text-[15px] font-semibold text-[#252015] shadow-[0_3px_0_#d66a16] transition hover:-translate-y-0.5 hover:bg-[#ff831b] lg:flex"
+        >
+          <MessageCircle size={17} />
+          Contact
+        </a>
 
         {/* Mobile Toggle */}
         <button
@@ -69,16 +75,23 @@ const Navbar = () => {
                   key={link.name}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="rounded-lg px-4 py-3 text-sm font-semibold text-[#176447] hover:bg-[#f1f7f3]"
+                  className="rounded-lg px-4 py-3 text-sm font-medium text-[#176447] transition hover:bg-[#f1f7f3]"
                 >
                   {link.name}
                 </a>
               ))}
 
-              <button className="mt-2 flex items-center justify-center gap-2 rounded-full bg-[#ff922e] px-4 py-3 font-bold text-[#252015]">
-                <Globe size={17} />
-                தமிழ்
-              </button>
+              {/* Mobile WhatsApp Button */}
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-[#ff922e] px-4 py-3 font-semibold text-[#252015] transition hover:bg-[#ff831b]"
+              >
+                <MessageCircle size={17} />
+                Contact on WhatsApp
+              </a>
             </div>
           </div>
         )}

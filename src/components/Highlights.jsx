@@ -63,12 +63,13 @@ const Highlights = () => {
               : "translate-y-8 opacity-0"
           }`}
         >
-          <span className="inline-flex rounded-full bg-[#eaf6ed] px-5 py-2 text-xs font-bold tracking-[2px] text-[#176447]">
+          <span className="inline-flex rounded-full bg-[#eaf6ed] px-5 py-2 text-xs tracking-[2px] text-[#176447]">
             HIGHLIGHTS
           </span>
 
-          <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#073f2d] sm:text-4xl">
-            Why NidhiPay
+          <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#064E38] sm:text-4xl">
+            Why{" "}
+            <span className="text-[#C65A19]">NidhiPay</span>
           </h2>
         </div>
 

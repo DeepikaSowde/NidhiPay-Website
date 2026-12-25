@@ -1,0 +1,400 @@
+
+.product-tour-section {
+  width: 100%;
+  background: #ffffff;
+  padding: 65px 0 55px;
+  overflow: hidden;
+}
+
+/* Heading */
+
+.product-tour-heading {
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto 28px;
+  padding: 0 20px;
+}
+
+.tour-label {
+  display: inline-block;
+  background: #e6f5ed;
+  color: #08734f;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  padding: 8px 18px;
+  border-radius: 30px;
+}
+
+.product-tour-heading h2 {
+  color: #064E38;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 700;
+  margin: 16px 0 10px;
+  line-height: 1.2;
+}
+
+.product-tour-heading p {
+  color: #64736d;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Language toggle */
+
+.tour-language-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.tour-language-toggle {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  background: #f0f4f1;
+  border: 1px solid #e4ece6;
+  border-radius: 50px;
+}
+
+.tour-language-toggle button {
+  border: none;
+  background: transparent;
+  color: #48665a;
+  padding: 9px 22px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tour-language-toggle button.active {
+  background: #08734f;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(8, 115, 79, 0.2);
+}
+
+/* Carousel */
+
+.tour-carousel-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.tour-carousel {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 12px 0 30px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.tour-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.tour-carousel.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+}
+
+.tour-slide {
+  flex: 0 0 62%;
+  min-width: 0;
+  scroll-snap-align: center;
+  transform: scale(0.91);
+  opacity: 0.45;
+  filter: blur(1px);
+  transition:
+    transform 0.6s ease,
+    opacity 0.6s ease,
+    filter 0.6s ease;
+}
+
+.tour-slide.active-slide {
+  transform: scale(1);
+  opacity: 1;
+  filter: blur(0);
+}
+
+/* Main card */
+
+.tour-card {
+  background: #ffffff;
+  border: 1px solid #e8e9e4;
+  border-top: 3px solid #e88924;
+  border-radius: 22px;
+  padding: 22px 26px 24px;
+  box-shadow: 0 15px 35px rgba(15, 55, 38, 0.10);
+}
+
+/* Card header */
+
+.tour-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.tour-step {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #ffffff;
+  background: #ed922e;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 0 0 5px #fff1df;
+}
+
+.tour-title-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.tour-title-content h3 {
+  color: #07543d;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.tour-title-content p {
+  color: #81938a;
+  font-size: 13px;
+  margin: 5px 0 0;
+}
+
+.tour-step-label {
+  color: #df8729;
+  background: #fff5e8;
+  border: 1px solid #f3dfc4;
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* Screenshot */
+
+.tour-image-wrapper {
+  width: 100%;
+  height: clamp(260px, 32vw, 450px);
+  overflow: hidden;
+  border: 1px solid #e6ebe7;
+  border-radius: 17px;
+  background: #f5f8f5;
+}
+
+.tour-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+/* Navigation arrows */
+
+.tour-arrow {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid #f0dfc8;
+  background: #ffffff;
+  color: #e58b28;
+  font-size: 30px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.tour-arrow:hover {
+  background: #f28b24;
+  color: white;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.tour-prev {
+  left: 5%;
+}
+
+.tour-next {
+  right: 5%;
+}
+
+/* Pagination */
+
+.tour-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin: 25px 0 18px;
+}
+
+.tour-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  background: #d4e2d9;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.tour-dot.active {
+  width: 29px;
+  background: #f28b24;
+}
+
+/* Scroll indicator */
+
+.tour-scroll-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 12px 22px;
+  border: 1px solid #e4eae5;
+  border-radius: 30px;
+  color: #17634b;
+  font-size: 13px;
+  font-weight: 400;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.tour-scroll-indicator span {
+  color: #e98b27;
+  font-size: 18px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .product-tour-section {
+    padding: 48px 0;
+  }
+
+  .tour-slide {
+    flex: 0 0 82%;
+  }
+
+  .tour-card {
+    padding: 17px;
+    border-radius: 17px;
+  }
+
+  .tour-image-wrapper {
+    height: 280px;
+  }
+
+  .tour-title-content h3 {
+    font-size: 16px;
+  }
+
+  .tour-step-label {
+    display: none;
+  }
+
+  .tour-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 24px;
+  }
+
+  .tour-prev {
+    left: 3%;
+  }
+
+  .tour-next {
+    right: 3%;
+  }
+}
+
+@media (max-width: 480px) {
+  .tour-slide {
+    flex: 0 0 90%;
+  }
+
+  .tour-image-wrapper {
+    height: 220px;
+  }
+
+  .tour-card-header {
+    gap: 10px;
+  }
+
+  .tour-step {
+    width: 36px;
+    height: 36px;
+  }
+
+  .tour-title-content h3 {
+    font-size: 14px;
+  }
+
+  .tour-title-content p {
+    font-size: 11px;
+  }
+
+  .tour-arrow {
+    display: none;
+  }
+}
+
+/* Infinite carousel support */
+
+.tour-carousel {
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+
+.tour-slide {
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.tour-carousel.is-dragging {
+  cursor: grabbing !important;
+  scroll-behavior: auto !important;
+  scroll-snap-type: none;
+}
+
+.tour-carousel:not(.is-dragging) {
+  scroll-behavior: smooth;
+}
+
+.tour-carousel .tour-slide {
+  transition:
+    transform 0.6s ease,
+    opacity 0.6s ease,
+    filter 0.6s ease;
+}
+
+.tour-image-wrapper img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}

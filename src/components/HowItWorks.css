@@ -1,0 +1,177 @@
+.how-it-works-section {
+  background: #f1f4f1;
+  padding: 75px 24px 85px;
+}
+
+.how-heading {
+  text-align: center;
+  margin: 0 auto 42px;
+}
+
+.how-heading h2 {
+  margin: 18px 0 0;
+  color: #064E38;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.steps-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.step-card {
+  min-height: 225px;
+  padding: 25px 22px;
+  background: #fff;
+  border-radius: 25px;
+  box-shadow: 0 9px 22px rgba(15, 48, 34, 0.07);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(15, 48, 34, 0.11);
+}
+
+.step-number {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border-radius: 15px;
+  color: #172d1f;
+  background: #ff8b24;
+  border: 1px solid #f47713;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45),
+    0 3px 5px rgba(180, 78, 11, 0.12);
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.step-card h3 {
+  margin: 0 0 10px;
+  color: #06422f;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.step-card p {
+  margin: 0;
+  color: #626d67;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.steps-note {
+  max-width: 1120px;
+  margin: 28px auto 0;
+  padding: 23px 30px;
+  border-radius: 23px;
+  background: #e0f3e9;
+  box-shadow: 0 8px 20px rgba(15, 48, 34, 0.06);
+}
+
+.steps-note p {
+  margin: 0;
+  color: #123f30;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.steps-note strong {
+  color: #ad4c0c;
+  font-weight: 800;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .step-card {
+    min-height: 200px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .how-it-works-section {
+    padding: 55px 17px 65px;
+  }
+
+  .how-heading {
+    margin-bottom: 30px;
+  }
+
+  .how-heading h2 {
+    font-size: 27px;
+  }
+
+  .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .step-card {
+    min-height: 190px;
+    padding: 20px 17px;
+    border-radius: 19px;
+  }
+
+  .step-number {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 16px;
+    border-radius: 13px;
+    font-size: 19px;
+  }
+
+  .step-card h3 {
+    font-size: 17px;
+  }
+
+  .step-card p {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .steps-note {
+    margin-top: 18px;
+    padding: 19px;
+    border-radius: 18px;
+  }
+
+  .steps-note p {
+    font-size: 14px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .step-card {
+    min-height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-card {
+    transition: none;
+  }
+}
