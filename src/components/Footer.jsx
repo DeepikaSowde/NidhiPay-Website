@@ -4,7 +4,6 @@ import {
   Mail,
   Phone,
   MapPin,
-  ArrowUpRight,
   MessageCircle,
 } from "lucide-react";
 
@@ -16,10 +15,9 @@ const Footer = () => {
 
   return (
     <footer className="relative mt-12 overflow-hidden rounded-t-[64px] bg-[#064E38] text-white">
-
       <div className="mx-auto max-w-[1380px] px-6 pb-8 pt-16 sm:px-10 lg:px-14 lg:pt-20">
 
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
 
           {/* NidhiPay Branding */}
           <div>
@@ -64,54 +62,31 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Product */}
-          <div>
-            <h3 className="mb-7 text-sm font-bold uppercase tracking-[2px]">
-              Product
-            </h3>
+{/* Product */}
+<div>
+  <h3 className="mb-7 text-sm font-bold uppercase tracking-[2px]">
+    Product
+  </h3>
 
-            <ul className="space-y-4 text-[15px] text-white/75">
-              {[
-                ["Product Tour", "#product-tour"],
-                ["Features", "#features"],
-                ["Walkthrough", "#walkthrough"],
-                ["Pricing", "#pricing"],
-              ].map(([label, link]) => (
-                <li key={label}>
-                  <a
-                    href={link}
-                    className="transition hover:pl-1 hover:text-[#FFAD62]"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+  <ul className="flex flex-wrap gap-x-5 gap-y-4 text-[15px] text-white/75">
+    {[
+      ["Product Tour", "#product-tour"],
+      ["Features", "#features"],
+      ["Walkthrough", "#walkthrough"],
+      ["Pricing", "#pricing"],
+    ].map(([label, link]) => (
+      <li key={label}>
+        <a
+          href={link}
+          className="transition hover:text-[#FFAD62]"
+        >
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
 
-          {/* Legal */}
-          <div>
-            <h3 className="mb-7 text-sm font-bold uppercase tracking-[2px]">
-              Legal
-            </h3>
-
-            <ul className="space-y-4 text-[15px] text-white/75">
-              {[
-                ["Privacy Policy", "/privacy-policy"],
-                ["Terms & Conditions", "/terms-and-conditions"],
-                ["Refund Policy", "/refund-policy"],
-              ].map(([label, link]) => (
-                <li key={label}>
-                  <a
-                    href={link}
-                    className="transition hover:pl-1 hover:text-[#FFAD62]"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
 
           {/* Contact */}
           <div>
@@ -120,7 +95,6 @@ const Footer = () => {
             </h3>
 
             <ul className="space-y-5 text-[15px] text-[#FFB36F]">
-
               <li>
                 <a
                   href="https://www.yazhsey.in"
@@ -186,7 +160,6 @@ const Footer = () => {
 
           <p>NidhiPay – Smart Finance Management</p>
         </div>
-
       </div>
 
       {/* WhatsApp Floating Button */}
@@ -199,7 +172,6 @@ const Footer = () => {
       >
         <MessageCircle size={30} />
       </a>
-
     </footer>
   );
 };

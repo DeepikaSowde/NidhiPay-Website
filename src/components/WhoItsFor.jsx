@@ -30,7 +30,7 @@ const audiences = [
 
 export default function WhoItsFor() {
   return (
-    <section className="bg-[#f1f4f1] px-5 py-16 sm:px-8 lg:py-20">
+    <section className="bg-white px-5 py-16 sm:px-8 lg:py-20">
       <div className="mx-auto max-w-7xl">
         {/* Heading */}
         <div className="mb-12 text-center">

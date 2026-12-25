@@ -16,7 +16,7 @@ const Navbar = () => {
   ];
 
   return (
-    <header className="w-full bg-white px-4 pt-5 sm:px-6">
+    <header className="sticky top-0 z-[100] w-full bg-white px-4 pt-5 sm:px-6">
       <nav className="relative mx-auto flex max-w-[1120px] items-center justify-between rounded-full bg-white px-5 py-2.5 shadow-[0_8px_25px_rgba(0,0,0,0.07)] sm:px-7">
 
         {/* Logo */}

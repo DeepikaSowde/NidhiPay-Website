@@ -279,7 +279,7 @@ export default function ProductTour() {
   }, []);
 
   return (
-    <section className="product-tour-section">
+    <section className="product-tour-section" id="product-tour">
 
       {/* Section Heading - Always English */}
       <div className="product-tour-heading">

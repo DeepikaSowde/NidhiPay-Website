@@ -47,7 +47,7 @@ export default function AboutSection() {
               : "translate-y-8 opacity-0"
           }`}
         >
-          <h2 className="text-3xl font-bold tracking-tight text-[#064E38] sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-[#ffffff] sm:text-4xl">
             What Is{" "}
             <span className="text-[#C65A19]">NidhiPay?</span>
           </h2>

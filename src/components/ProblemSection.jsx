@@ -35,8 +35,8 @@ const solutions = [
   },
   {
     icon: FileCheck,
-    title: "Full loan history in a few clicks",
-    description: "Stay informed always.",
+    title: "Complete loan history",
+    description: "Access every record in a few clicks.",
   },
   {
     icon: Bell,
@@ -47,7 +47,7 @@ const solutions = [
   {
     icon: ChartNoAxesCombined,
     title: "Automatically updated balances",
-    description: "Always accurate.",
+    description: "Always stay accurate.",
   },
 ];
 
@@ -77,47 +77,38 @@ export default function ProblemSection() {
     <section
       ref={sectionRef}
       id="problem"
-      className="relative isolate overflow-hidden bg-white px-5 py-14 sm:px-7 lg:px-10 lg:py-[68px]"
+      className="relative isolate overflow-hidden bg-white px-5 py-16 sm:px-7 lg:px-10 lg:py-20"
     >
-      {/* Background decoration */}
-      <div className="pointer-events-none absolute -right-24 -top-36 -z-10 h-72 w-72 rounded-full border-[35px] border-[#e8f5ed] opacity-60" />
-
-      <div className="dot-pattern pointer-events-none absolute left-8 top-24 -z-10 hidden h-24 w-32 opacity-40 md:block" />
-
-      <div className="pointer-events-none absolute -bottom-36 -left-24 -z-10 h-64 w-64 rounded-full bg-[#b7e9d0] opacity-30 blur-3xl" />
-
-      <div className="pointer-events-none absolute -bottom-32 -right-20 -z-10 h-64 w-64 rounded-full bg-[#ffdfbd] opacity-35 blur-3xl" />
+      {/* Subtle background accents */}
+      <div className="pointer-events-none absolute -right-28 -top-32 -z-10 h-72 w-72 rounded-full bg-[#e6f3eb] opacity-70 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -left-24 -z-10 h-72 w-72 rounded-full bg-[#fff0e2] opacity-60 blur-3xl" />
 
       <div className="mx-auto max-w-[1320px]">
 
         {/* Heading */}
         <div
-          className={`mb-9 text-center transition-all duration-700 ${
+          className={`mb-11 text-center transition-all duration-700 ease-out ${
             visible
               ? "translate-y-0 opacity-100"
-              : "translate-y-6 opacity-0"
+              : "translate-y-8 opacity-0"
           }`}
         >
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#e7f5ed] px-5 py-2 text-[11px] tracking-[1.8px] text-[#176447] sm:text-xs">
-            <span className="text-base text-[#ed870b]">✦</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#dceee3] bg-[#eff8f2] px-5 py-2 text-[11px] font-semibold tracking-[1.8px] text-[#176447] sm:text-xs">
+            <span className="text-[#e77b23]">✦</span>
             THE TRANSFORMATION
           </span>
 
-          <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#064E38] sm:text-4xl lg:text-[46px]">
+          <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-[#064E38] sm:text-4xl lg:text-[46px]">
             From manual to{" "}
             <span className="text-[#C65A19]">manageable.</span>
           </h2>
 
-          <p className="mx-auto mt-3 max-w-3xl text-sm leading-6 text-[#59645f] sm:text-[15px]">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[#65716a] sm:text-[15px]">
             Replace everyday financial challenges with smarter,
             simpler management using NidhiPay.
           </p>
 
-          <div className="mx-auto mt-5 flex max-w-[400px] items-center justify-center gap-3">
-            <span className="h-px flex-1 bg-[#e8e9e5]" />
-            <span className="text-xl text-[#ed8a0b]">✦</span>
-            <span className="h-px flex-1 bg-[#e8e9e5]" />
-          </div>
+          <div className="mx-auto mt-6 h-[3px] w-14 rounded-full bg-[#ed8a32]" />
         </div>
 
         {/* Main Layout */}
@@ -125,7 +116,7 @@ export default function ProblemSection() {
 
           {/* BEFORE AND AFTER PANEL */}
           <div
-            className={`relative min-h-[390px] overflow-hidden rounded-[25px] border border-[#edf0ed] bg-[#eef1f5] shadow-[0_10px_30px_rgba(25,65,48,0.08)] transition-all duration-800 ${
+            className={`relative min-h-[390px] overflow-hidden rounded-[26px] border border-[#e7ece8] bg-[#f5f7f5] shadow-[0_12px_35px_rgba(7,63,46,0.09)] transition-all duration-700 ease-out ${
               visible
                 ? "translate-x-0 opacity-100"
                 : "-translate-x-8 opacity-0"
@@ -134,22 +125,22 @@ export default function ProblemSection() {
             <div className="grid min-h-[390px] grid-cols-2">
 
               {/* BEFORE */}
-              <div className="relative z-10 flex flex-col px-3 py-5 sm:px-5 sm:py-6 lg:px-6">
+              <div className="flex flex-col px-3 py-5 sm:px-5 sm:py-6 lg:px-6">
 
-                <div className="mb-5 flex items-center gap-2.5 rounded-xl bg-white/65 p-2.5 sm:p-3">
-                  <span className="h-4 w-4 shrink-0 rounded-full bg-[#b8bdc1]" />
+                <div className="mb-5 flex items-center gap-2.5 rounded-xl border border-[#e5e9e6] bg-white p-3">
+                  <span className="h-3 w-3 shrink-0 rounded-full bg-[#a6afb0]" />
 
                   <div>
-                    <h3 className="text-base font-bold text-[#34444a] sm:text-lg">
+                    <h3 className="text-base font-bold text-[#34443e] sm:text-lg">
                       Before
                     </h3>
-                    <p className="text-[10px] text-[#56616a] sm:text-xs">
+                    <p className="text-[10px] text-[#78827c] sm:text-xs">
                       Manual management
                     </p>
                   </div>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-center gap-2">
+                <div className="flex flex-1 flex-col justify-center gap-3">
                   {problems.map((problem, index) => {
                     const Icon = problem.icon;
 
@@ -157,19 +148,19 @@ export default function ProblemSection() {
                       <div
                         key={problem.text}
                         style={{
-                          transitionDelay: `${400 + index * 110}ms`,
+                          transitionDelay: `${300 + index * 120}ms`,
                         }}
-                        className={`flex min-h-[58px] items-center gap-2.5 rounded-xl border border-white/60 bg-white/45 px-2.5 py-2 transition-all duration-600 hover:bg-white/90 sm:gap-3 sm:px-3 ${
+                        className={`flex min-h-[61px] items-center gap-2.5 rounded-xl border border-[#e9eeea] bg-white px-2.5 py-2.5 shadow-[0_3px_10px_rgba(0,0,0,0.035)] transition-all duration-700 hover:border-[#f0d7c2] sm:gap-3 sm:px-3 ${
                           visible
                             ? "translate-x-0 opacity-100"
                             : "-translate-x-5 opacity-0"
                         }`}
                       >
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/80 text-[#40525a] shadow-sm sm:h-9 sm:w-9">
-                          <Icon size={18} />
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f1f3f1] text-[#75817a] sm:h-10 sm:w-10">
+                          <Icon size={18} strokeWidth={1.9} />
                         </div>
 
-                        <p className="text-[10px] leading-[1.45] text-[#39464c] sm:text-xs">
+                        <p className="text-[10px] font-medium leading-[1.5] text-[#48544d] sm:text-xs">
                           {problem.text}
                         </p>
                       </div>
@@ -177,8 +168,8 @@ export default function ProblemSection() {
                   })}
                 </div>
 
-                <div className="mt-4 flex items-center gap-1.5 text-[9px] tracking-wider text-[#8b9498] sm:text-[10px]">
-                  <X size={13} className="text-[#dc7379]" />
+                <div className="mt-5 flex items-center gap-2 text-[9px] font-semibold tracking-[1.2px] text-[#8a938e] sm:text-[10px]">
+                  <X size={14} className="text-[#d77955]" />
                   TIME-CONSUMING PROCESSES
                 </div>
               </div>
@@ -186,30 +177,21 @@ export default function ProblemSection() {
               {/* AFTER */}
               <div className="relative flex flex-col overflow-hidden bg-[#07543a] px-3 py-5 text-white sm:px-5 sm:py-6 lg:px-6">
 
-                <div className="pointer-events-none absolute -right-20 -top-16 h-56 w-56 rounded-full bg-[#16885b] opacity-60" />
+                {/* Green background decoration */}
+                <div className="pointer-events-none absolute -right-20 -top-16 h-56 w-56 rounded-full bg-[#16885b] opacity-50" />
+                <div className="pointer-events-none absolute -bottom-28 -left-10 h-52 w-52 rounded-full bg-[#08764d] opacity-70" />
 
-                <div className="pointer-events-none absolute -bottom-28 -left-10 h-52 w-52 rounded-full bg-[#08764d] opacity-80" />
+                {/* Orange accent */}
+                <div className="absolute right-0 top-0 h-1 w-20 rounded-bl-full bg-[#f28a08]" />
 
-                {/* Curved divider */}
-                <svg
-                  className="pointer-events-none absolute -left-px top-0 z-10 h-full w-[43px]"
-                  viewBox="0 0 43 390"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M 0 0 C 30 90, 42 155, 34 200 C 27 275, 18 335, 0 390 Z"
-                    fill="#eef1f5"
-                  />
-                </svg>
-
-                <div className="relative z-20 mb-5 flex items-center gap-2.5 rounded-xl bg-white/10 p-2.5 backdrop-blur-sm sm:p-3">
-                  <span className="h-4 w-4 shrink-0 rounded-full bg-[#f58b08]" />
+                <div className="relative z-20 mb-5 flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/10 p-3 backdrop-blur-sm">
+                  <span className="h-3 w-3 shrink-0 rounded-full bg-[#f58b08]" />
 
                   <div>
                     <h3 className="text-base font-bold sm:text-lg">
                       After
                     </h3>
-                    <p className="text-[10px] text-white/85 sm:text-xs">
+                    <p className="text-[10px] text-white/75 sm:text-xs">
                       Smarter management
                     </p>
                   </div>
@@ -217,14 +199,14 @@ export default function ProblemSection() {
 
                 <div className="relative z-20 flex flex-1 flex-col justify-center">
 
-                  {/* Chart illustration */}
+                  {/* Chart Illustration */}
                   <div
-                    className={`relative mx-auto w-[90%] max-w-[240px] rounded-[19px] bg-[#f9fcf8] p-3 shadow-lg transition-all duration-700 ${
+                    className={`relative mx-auto w-[90%] max-w-[240px] rounded-[19px] border border-white/70 bg-white p-3 shadow-[0_12px_30px_rgba(0,0,0,0.18)] transition-all duration-700 ${
                       visible
-                        ? "translate-y-0 opacity-100"
-                        : "translate-y-6 opacity-0"
+                        ? "translate-y-0 scale-100 opacity-100"
+                        : "translate-y-7 scale-95 opacity-0"
                     }`}
-                    style={{ transitionDelay: "700ms" }}
+                    style={{ transitionDelay: "650ms" }}
                   >
                     <div className="relative flex h-[100px] items-end justify-around gap-1.5 px-3 pb-2 pt-6">
 
@@ -233,9 +215,9 @@ export default function ProblemSection() {
                           key={index}
                           style={{
                             height: `${height}%`,
-                            transitionDelay: `${900 + index * 100}ms`,
+                            transitionDelay: `${850 + index * 100}ms`,
                           }}
-                          className={`w-[13%] rounded-t-sm bg-[#20a879] origin-bottom transition-transform duration-700 ${
+                          className={`w-[13%] origin-bottom rounded-t-sm bg-[#20a879] transition-transform duration-700 ${
                             visible ? "scale-y-100" : "scale-y-0"
                           }`}
                         />
@@ -248,7 +230,7 @@ export default function ProblemSection() {
                       >
                         <path
                           d="M 8 85 Q 75 75 120 43 T 205 5"
-                          stroke="#f18b16"
+                          stroke="#ed8528"
                           strokeWidth="5"
                           strokeLinecap="round"
                           strokeDasharray="250"
@@ -259,7 +241,7 @@ export default function ProblemSection() {
                         />
                         <path
                           d="M 187 8 L 207 4 L 201 24"
-                          stroke="#f18b16"
+                          stroke="#ed8528"
                           strokeWidth="5"
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -273,36 +255,36 @@ export default function ProblemSection() {
                       </div>
                     </div>
 
-                    <div className="absolute -bottom-4 -right-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#078151] shadow-lg">
-                      <ShieldCheck size={30} strokeWidth={2.2} />
+                    <div className="absolute -bottom-4 -right-3 flex h-12 w-12 items-center justify-center rounded-2xl border-[3px] border-white bg-[#e9f7ef] text-[#078151] shadow-lg">
+                      <ShieldCheck size={29} strokeWidth={2.2} />
                     </div>
                   </div>
 
-                  <div className="mt-9 pr-1">
+                  <div className="mt-9 px-1">
                     <h3 className="text-center text-sm font-bold leading-snug text-white sm:text-base">
                       Full control. Effortless
                       <br />
                       financial management.
                     </h3>
 
-                    <div className="mx-auto mt-3 h-[3px] w-16 rounded-full bg-[#f28a08]" />
+                    <div className="mx-auto mt-3 h-[3px] w-14 rounded-full bg-[#f28a08]" />
                   </div>
                 </div>
 
-                <div className="relative z-20 mt-4 flex items-center gap-1.5 text-[9px] tracking-wider text-[#a6e4c6] sm:text-[10px]">
-                  <Check size={13} />
+                <div className="relative z-20 mt-5 flex items-center gap-2 text-[9px] font-semibold tracking-[1.2px] text-[#b9e8d0] sm:text-[10px]">
+                  <Check size={14} />
                   SMARTER FINANCIAL CONTROL
                 </div>
               </div>
             </div>
 
-            {/* Center Arrow */}
-            <div className="absolute left-1/2 top-1/2 z-30 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[4px] border-white bg-white text-[#13a56c] shadow-lg sm:h-12 sm:w-12">
-              <ArrowRight size={23} strokeWidth={2.8} />
+            {/* Center Transformation Arrow */}
+            <div className="absolute left-1/2 top-1/2 z-30 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[4px] border-white bg-[#f28a08] text-white shadow-[0_4px_15px_rgba(0,0,0,0.18)] sm:h-12 sm:w-12">
+              <ArrowRight size={22} strokeWidth={2.8} />
             </div>
           </div>
 
-          {/* SOLUTION BENTO GRID */}
+          {/* SOLUTION CARDS */}
           <div className="grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-3">
 
             {solutions.map((solution, index) => {
@@ -312,37 +294,35 @@ export default function ProblemSection() {
                 <div
                   key={solution.title}
                   style={{
-                    transitionDelay: `${700 + index * 120}ms`,
+                    transitionDelay: `${650 + index * 120}ms`,
                   }}
-                  className={`group relative flex min-h-[165px] flex-col justify-between overflow-hidden rounded-[21px] border border-[#f0f1ed] bg-white p-4 shadow-[0_7px_20px_rgba(25,65,48,0.06)] transition-all duration-700 hover:-translate-y-1.5 hover:border-[#d9eee2] hover:shadow-[0_12px_25px_rgba(25,65,48,0.10)] sm:min-h-[180px] sm:p-5 ${
+                  className={`group relative flex min-h-[165px] flex-col justify-between overflow-hidden rounded-[21px] border border-[#dfeee4] bg-[#f5faf6] p-4 shadow-[0_7px_20px_rgba(7,63,46,0.08)] transition-all duration-700 ease-out hover:-translate-y-2 hover:border-[#acd9bd] hover:bg-[#edf7f0] hover:shadow-[0_14px_28px_rgba(7,63,46,0.14)] sm:min-h-[180px] sm:p-5 ${
                     visible
                       ? "translate-y-0 opacity-100"
-                      : "translate-y-7 opacity-0"
+                      : "translate-y-8 opacity-0"
                   }`}
                 >
+                  {/* Small orange accent */}
+                  <div className="absolute right-0 top-0 h-[3px] w-10 rounded-bl-full bg-[#ed8a32] opacity-80 transition-all duration-300 group-hover:w-16" />
+
                   {/* Icon */}
-                  <div className="relative flex h-12 w-12 items-center justify-center rounded-[15px] bg-[#e8f5ed] text-[#15956a] transition-transform duration-300 group-hover:scale-105">
-                    <Icon size={27} strokeWidth={2.1} />
+                  <div className="relative flex h-12 w-12 items-center justify-center rounded-[15px] border border-[#d7eadf] bg-white text-[#12835b] shadow-[0_4px_12px_rgba(7,63,46,0.07)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#07543a] group-hover:text-white">
+                    <Icon size={25} strokeWidth={2} />
 
                     {solution.notification && (
-                      <span className="absolute -right-1 -top-1 h-4 w-4 rounded-full border-[3px] border-[#e8f5ed] bg-[#f28a08]" />
+                      <span className="absolute -right-1 -top-1 h-4 w-4 rounded-full border-[3px] border-white bg-[#ed8a32]" />
                     )}
                   </div>
 
                   {/* Content */}
-                  <div className="mt-4 pr-5">
-                    <h3 className="text-[13px] font-bold leading-[1.35] text-[#07513a] sm:text-[15px]">
+                  <div className="mt-5">
+                    <h3 className="text-[13px] font-bold leading-[1.4] text-[#07513a] transition-colors duration-300 group-hover:text-[#C65A19] sm:text-[15px]">
                       {solution.title}
                     </h3>
 
-                    <p className="mt-1.5 text-[11px] leading-[1.5] text-[#606a65] sm:text-xs">
+                    <p className="mt-2 text-[11px] leading-[1.6] text-[#65736a] sm:text-xs">
                       {solution.description}
                     </p>
-                  </div>
-
-                  {/* Arrow */}
-                  <div className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#f1f8f3] text-[#169568] transition-all duration-300 group-hover:translate-x-0.5 group-hover:bg-[#15956a] group-hover:text-white">
-                    <ArrowRight size={16} strokeWidth={2.4} />
                   </div>
                 </div>
               );
@@ -352,11 +332,6 @@ export default function ProblemSection() {
       </div>
 
       <style>{`
-        .dot-pattern {
-          background-image: radial-gradient(#a8d9c1 2px, transparent 2px);
-          background-size: 19px 19px;
-        }
-
         @media (prefers-reduced-motion: reduce) {
           *,
           *::before,

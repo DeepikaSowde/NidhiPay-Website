@@ -2,14 +2,17 @@ import { MessageCircle, Mail, Phone } from "lucide-react";
 
 export default function PricingSection() {
   return (
-    <section className="bg-[#f1f4f1] px-5 py-12 sm:px-8 sm:py-16">
+    <section
+  id="pricing"
+  className="bg-white px-5 py-12 sm:px-8 sm:py-16"
+>
       <div className="mx-auto max-w-5xl rounded-[26px] bg-[#073f2e] px-6 py-10 text-center shadow-[0_12px_28px_rgba(15,48,34,0.12)] sm:px-10 sm:py-12">
 
         <span className="inline-flex rounded-full bg-[#185b45] px-4 py-1.5 text-[10px] tracking-[1.3px] text-white">
           PRICING
         </span>
 
-        <h2 className="mt-4 text-2xl font-bold tracking-tight text-[#064E38] sm:text-3xl">
+        <h2 className="mt-4 text-2xl font-bold tracking-tight text-[#ffffff] sm:text-3xl">
           Pricing that fits{" "}
           <span className="text-[#C65A19]">your business</span>
         </h2>
