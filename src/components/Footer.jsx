@@ -14,31 +14,33 @@ const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-12 overflow-hidden rounded-t-[64px] bg-[#064E38] text-white">
-      <div className="mx-auto max-w-[1380px] px-6 pb-8 pt-16 sm:px-10 lg:px-14 lg:pt-20">
+    <footer className="relative mt-12 overflow-hidden rounded-t-[36px] bg-[#064E38] text-white sm:rounded-t-[48px] lg:rounded-t-[64px]">
+      <div className="mx-auto max-w-[1380px] px-6 pb-24 pt-12 sm:px-10 sm:pb-16 lg:px-14 lg:pb-8 lg:pt-20">
 
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+        <div className="grid grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
 
           {/* NidhiPay Branding */}
-          <div>
-            <a href="/" className="mb-5 inline-flex items-center gap-3">
-              <img
-                src={nidhiLogo}
-                alt="NidhiPay Logo"
-                className="h-14 w-14 object-contain"
-              />
+          <div className="sm:col-span-2 sm:flex sm:items-start sm:justify-between sm:gap-8 lg:col-span-1 lg:block">
+            <div>
+              <a href="/" className="mb-4 inline-flex items-center gap-3 lg:mb-5">
+                <img
+                  src={nidhiLogo}
+                  alt="NidhiPay Logo"
+                  className="h-12 w-12 object-contain lg:h-14 lg:w-14"
+                />
 
-              <span className="text-[27px] font-extrabold tracking-tight text-white">
-                Nidhi<span className="text-[#FF9B45]">Pay</span>
-              </span>
-            </a>
+                <span className="text-[25px] font-extrabold tracking-tight text-white lg:text-[27px]">
+                  Nidhi<span className="text-[#FF9B45]">Pay</span>
+                </span>
+              </a>
 
-            <p className="max-w-[280px] text-[15px] leading-7 text-white/70">
-              Powering smarter finance for lending businesses.
-            </p>
+              <p className="max-w-[280px] text-[15px] leading-7 text-white/70">
+                Powering smarter finance for lending businesses.
+              </p>
+            </div>
 
             {/* Parent Company Branding */}
-            <div className="mt-7 border-t border-white/15 pt-5">
+            <div className="mt-6 border-t border-white/15 pt-5 sm:mt-0 sm:border-t-0 sm:pt-0 lg:mt-7 lg:border-t lg:pt-5">
               <p className="mb-3 text-xs uppercase tracking-[1.5px] text-white/50">
                 A product by
               </p>
@@ -64,7 +66,7 @@ const Footer = () => {
 
 {/* Product */}
 <div>
-  <h3 className="mb-7 text-sm font-bold uppercase tracking-[2px]">
+  <h3 className="mb-4 text-sm font-bold uppercase tracking-[2px] lg:mb-7">
     Product
   </h3>
 
@@ -90,7 +92,7 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h3 className="mb-7 text-sm font-bold uppercase tracking-[2px]">
+            <h3 className="mb-4 text-sm font-bold uppercase tracking-[2px] lg:mb-7">
               Contact
             </h3>
 
@@ -146,10 +148,10 @@ const Footer = () => {
         </div>
 
         {/* Bottom Divider */}
-        <div className="my-12 border-t border-white/15" />
+        <div className="my-8 border-t border-white/15 lg:my-12" />
 
         {/* Copyright */}
-        <div className="flex flex-col justify-between gap-4 text-sm text-white/60 md:flex-row md:items-center">
+        <div className="flex flex-col justify-between gap-3 pr-20 text-sm text-white/60 sm:pr-24 md:flex-row md:items-center lg:pr-0">
           <p>
             © {year}{" "}
             <span className="font-semibold text-white">

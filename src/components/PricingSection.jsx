@@ -108,22 +108,22 @@ export default function PricingSection() {
             </p>
 
             {/* Two Contact Buttons */}
-            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center md:flex-col md:items-stretch xl:flex-row xl:items-center">
               <a
                 href="https://wa.me/917373114666"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#087653] px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_20px_-6px_rgba(8,118,83,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#075B43] hover:shadow-[0_12px_24px_-6px_rgba(7,91,67,0.5)] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[#087653] px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_20px_-6px_rgba(8,118,83,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#075B43] hover:shadow-[0_12px_24px_-6px_rgba(7,91,67,0.5)] sm:w-auto md:w-full xl:w-auto"
               >
-                <MessageCircle size={18} />
+                <MessageCircle size={18} className="shrink-0" />
                 <span>Chat on WhatsApp</span>
               </a>
 
               <a
                 href="mailto:kavivarthini@yazhsey.in"
-                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[#F28C28]/55 bg-white px-6 py-3.5 text-[15px] font-semibold text-[#075B43] shadow-[0_6px_16px_-6px_rgba(7,91,67,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C65A19] hover:bg-[#FFF8F1] hover:shadow-[0_10px_22px_-6px_rgba(198,90,25,0.18)] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[#F28C28]/55 bg-white px-6 py-3.5 text-[15px] font-semibold text-[#075B43] shadow-[0_6px_16px_-6px_rgba(7,91,67,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C65A19] hover:bg-[#FFF8F1] hover:shadow-[0_10px_22px_-6px_rgba(198,90,25,0.18)] sm:w-auto md:w-full xl:w-auto"
               >
-                <Mail size={18} className="text-[#C65A19]" />
+                <Mail size={18} className="shrink-0 text-[#C65A19]" />
                 <span>Send an Email</span>
               </a>
             </div>
