@@ -16,8 +16,8 @@ const Navbar = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-[100] w-full bg-white px-4 pt-5 sm:px-6">
-      <nav className="relative mx-auto flex max-w-[1120px] items-center justify-between rounded-full bg-white px-5 py-2.5 shadow-[0_8px_25px_rgba(0,0,0,0.07)] sm:px-7">
+    <header className="sticky top-0 z-[100] w-full bg-transparent px-4 pt-5 sm:px-6">
+      <nav className="relative mx-auto flex max-w-[1120px] items-center justify-between rounded-full border border-[#064E38]/[0.08] bg-[#f5faf7]/85 px-5 py-2.5 shadow-[0_2px_6px_rgba(6,78,56,0.04),0_10px_28px_-4px_rgba(6,78,56,0.08),0_20px_40px_-12px_rgba(0,0,0,0.05)] backdrop-blur-md sm:px-7">
 
         {/* Logo */}
         <a href="/" className="flex shrink-0 items-center gap-2">

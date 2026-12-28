@@ -1,4 +1,4 @@
-import { Play, MessageCircle } from "lucide-react";
+import { Play, Calendar } from "lucide-react";
 import productImage from "../assets/prd_img.png";
 
 const HeroSection = () => {
@@ -36,17 +36,17 @@ const HeroSection = () => {
               href="https://wa.me/917373114666"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-3 rounded-full border border-[#e87519] bg-gradient-to-b from-[#ff9a35] to-[#f36c0b] px-6 py-3.5 text-[15px] font-semibold text-[#21170e] shadow-[0_4px_0_#d65b08] transition-all duration-200 hover:-translate-y-1"
+              className="inline-flex items-center justify-center gap-3 rounded-full border-2 border-[#f36c0b] bg-white px-6 py-3.5 text-[15px] font-semibold text-[#064E38] shadow-[0_0_16px_rgba(243,108,11,0.28)] transition-all duration-200 hover:-translate-y-1 hover:border-[#e87519] hover:bg-[#fff8f1] hover:shadow-[0_0_24px_rgba(243,108,11,0.45),0_6px_16px_rgba(243,108,11,0.15)]"
             >
-              <MessageCircle size={19} />
-              Talk on WhatsApp
+              <Calendar size={18} />
+              Book a Free Demo
             </a>
           </div>
         </div>
 
         {/* RIGHT PRODUCT IMAGE */}
         <div className="mx-auto w-full max-w-[490px]">
-          <div className="aspect-[1.24/1] w-full overflow-hidden rounded-[28px] bg-white p-3 shadow-[0_12px_30px_rgba(0,0,0,0.09)] sm:p-4">
+          <div className="hero-mockup-animate aspect-[1.24/1] w-full overflow-hidden rounded-[28px] bg-white p-3 shadow-[0_12px_30px_rgba(0,0,0,0.09)] sm:p-4">
             <img
               src={productImage}
               alt="NidhiPay product dashboard"

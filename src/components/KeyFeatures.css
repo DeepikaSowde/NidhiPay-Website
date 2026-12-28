@@ -1,206 +1,35 @@
-
 .key-features-section {
   width: 100%;
-  padding: 85px 24px;
   background: #ffffff;
-  overflow: hidden;
 }
 
-.key-features-heading {
-  max-width: 760px;
-  margin: 0 auto 55px;
-  text-align: center;
-}
-
-.section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  padding: 9px 20px;
-  border-radius: 50px;
-  background: #fff0e5;
-  color: #c65a19;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-}
-
-.key-features-heading h2 {
-  margin-top: 19px;
-  color: #111111;
-  font-size: clamp(30px, 4vw, 44px);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -1.2px;
-}
-
-.key-features-heading p {
-  margin: 15px auto 0;
-  max-width: 600px;
-  color: #666666;
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-.key-features-stack {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 25px;
-  max-width: 1120px;
-  margin: 0 auto;
-}
-
-.feature-card {
-  position: relative;
-  min-height: 235px;
-  padding: 32px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  overflow: hidden;
-  border-radius: 25px;
-  background: linear-gradient(145deg, #ffffff, #f5f5f5);
-  border: 1px solid #eeeeee;
-
-  box-shadow:
-    9px 9px 20px rgba(0, 0, 0, 0.10),
-    -7px -7px 18px rgba(255, 255, 255, 0.95),
-    inset 1px 1px 3px rgba(255, 255, 255, 0.9);
-
-  opacity: 0;
-  transform: translateY(25px);
-  animation: featureAppear 0.7s ease forwards;
-  animation-delay: calc(var(--card-index) * 100ms);
-
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
-}
-
-.feature-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 65px;
-  height: 4px;
-  border-radius: 0 0 10px 10px;
-  background: #ed8128;
-  transform: translateX(-50%);
-  transition: width 0.35s ease;
-}
-
-.feature-card-content {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.feature-icon {
-  width: 66px;
-  height: 66px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 21px;
-  border-radius: 21px;
-  color: #ffffff;
-  background: linear-gradient(145deg, #242424, #080808);
-
-  box-shadow:
-    6px 6px 12px rgba(0, 0, 0, 0.20),
-    -4px -4px 10px rgba(255, 255, 255, 0.8);
-
-  transition: all 0.35s ease;
-}
-
-.feature-card h3 {
-  color: #151515;
-  font-size: 18px;
-  font-weight: 750;
-  line-height: 1.4;
-  margin-bottom: 10px;
-}
-
-.feature-card p {
-  max-width: 290px;
-  color: #666666;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.feature-card:hover {
-  transform: translateY(-9px);
-  border-color: #f2c49f;
-
-  box-shadow:
-    12px 15px 27px rgba(0, 0, 0, 0.14),
-    -5px -5px 15px rgba(255, 255, 255, 0.95),
-    0 0 20px rgba(237, 129, 40, 0.10);
-}
-
-.feature-card:hover::before {
-  width: 110px;
-}
-
-.feature-card:hover .feature-icon {
-  color: #ffffff;
-  background: linear-gradient(145deg, #f49a4b, #d76519);
-  transform: translateY(-3px) scale(1.06);
-
-  box-shadow:
-    5px 7px 15px rgba(198, 90, 25, 0.28);
-}
-
-@keyframes featureAppear {
-  to {
+@keyframes kfCardFlipIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) rotateY(-90deg) translateY(16px) scale(0.96);
+  }
+  45% {
     opacity: 1;
-    transform: translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(0deg) translateY(0) scale(1);
   }
 }
 
-/* Tablet */
-@media (max-width: 900px) {
-  .key-features-stack {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-}
-
-/* Mobile */
-@media (max-width: 560px) {
-  .key-features-section {
-    padding: 65px 18px;
-  }
-
-  .key-features-heading {
-    margin-bottom: 35px;
-  }
-
-  .key-features-heading p {
-    font-size: 13px;
-  }
-
-  .key-features-stack {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .feature-card {
-    min-height: 205px;
-    padding: 28px 22px;
-  }
+.kf-card-flip {
+  backface-visibility: visible;
+  transform-style: preserve-3d;
+  animation: kfCardFlipIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .feature-card {
-    animation: none;
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .kf-card,
+  .kf-card-flip,
+  .kf-illustration {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

@@ -62,3 +62,114 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 30px;
 }
+
+@keyframes heroFlipIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-180deg) rotateX(8deg) translateY(22px) scale(0.92);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) rotateX(0deg) translateY(0px) scale(1);
+  }
+}
+
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.hero-mockup-animate {
+  will-change: transform, opacity;
+  backface-visibility: visible;
+  transform-style: preserve-3d;
+  animation:
+    heroFlipIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) both,
+    heroFloat 5s ease-in-out 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mockup-animate,
+  .highlight-card-slide,
+  .highlight-icon-blink,
+  .pricing-depth-left,
+  .pricing-depth-right {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
+
+@keyframes highlightSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-64px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes highlightIconBlink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(0.92);
+  }
+}
+
+.highlight-card-slide {
+  animation: highlightSlideIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.highlight-icon-blink {
+  animation: highlightIconBlink 1.6s ease-in-out infinite;
+}
+
+@keyframes pricingDepthLeft {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translateZ(-260px) scale(0.65) rotateX(8deg) rotateY(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translateZ(0px) scale(1) rotateX(0deg) rotateY(0deg);
+  }
+}
+
+@keyframes pricingDepthRight {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translateZ(-260px) scale(0.65) rotateX(8deg) rotateY(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translateZ(0px) scale(1) rotateX(0deg) rotateY(0deg);
+  }
+}
+
+.pricing-depth-left {
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+  animation: pricingDepthLeft 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pricing-depth-right {
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+  animation: pricingDepthRight 1.35s cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+}

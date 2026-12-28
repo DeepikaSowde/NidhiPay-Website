@@ -1,13 +1,52 @@
 
 .walkthrough-section {
-  background: #ffffff;
-  padding: 80px 24px 95px;
+  position: relative;
+  overflow: hidden;
+  background: #eaf8f2;
+  padding: 96px 24px 108px;
+}
+
+.walkthrough-wave {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 54px;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.walkthrough-wave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.walkthrough-wave-top {
+  top: 0;
+}
+
+.walkthrough-wave-bottom {
+  bottom: 0;
 }
 
 .walkthrough-heading {
+  position: relative;
+  z-index: 1;
   text-align: center;
   max-width: 850px;
   margin: 0 auto 42px;
+}
+
+.walkthrough-section .section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 20px;
+  border-radius: 9999px;
+  background: #fff2e5;
+  color: #c65a19;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
 }
 
 .walkthrough-heading h2 {
@@ -27,6 +66,8 @@
 }
 
 .walkthrough-video-wrapper {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 950px;
   margin: 0 auto;

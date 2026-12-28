@@ -38,7 +38,7 @@ const Highlights = () => {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white px-5 py-20 sm:px-8 lg:px-12"
+      className="w-full overflow-x-hidden bg-white px-5 py-20 sm:px-8 lg:px-12"
     >
       <div className="mx-auto max-w-[1120px]">
 
@@ -68,20 +68,13 @@ const Highlights = () => {
               <div
                 key={item.title}
                 style={{
-                  transitionDelay: isVisible
-                    ? `${index * 160}ms`
-                    : "0ms",
+                  animationDelay: `${index * 160}ms`,
                 }}
-                className={`group flex min-h-[205px] flex-col items-center justify-center rounded-[26px] border border-[#e5ebe7] bg-white px-5 py-8 text-center
+                className="highlight-card-slide group flex min-h-[205px] flex-col items-center justify-center rounded-[26px] border border-[#e5ebe7] bg-white px-5 py-8 text-center
                   shadow-[8px_8px_20px_rgba(0,0,0,0.16),-5px_-5px_16px_rgba(0,0,0,0.04)]
-                  transition-all duration-700 ease-out
+                  transition-all duration-300 ease-out
                   hover:-translate-y-3
-                  hover:shadow-[12px_16px_28px_rgba(0,0,0,0.22),-5px_-5px_16px_rgba(0,0,0,0.04)]
-                  ${
-                    isVisible
-                      ? "translate-y-0 scale-100 opacity-100"
-                      : "translate-y-12 scale-95 opacity-0"
-                  }`}
+                  hover:shadow-[12px_16px_28px_rgba(0,0,0,0.22),-5px_-5px_16px_rgba(0,0,0,0.04)]"
               >
                 {/* Animated Icon */}
                 <div
@@ -95,7 +88,8 @@ const Highlights = () => {
                   <Icon
                     size={28}
                     strokeWidth={1.9}
-                    className="transition-transform duration-500 group-hover:scale-110"
+                    style={{ animationDelay: `${index * 200}ms` }}
+                    className="highlight-icon-blink transition-transform duration-500 group-hover:scale-110"
                   />
                 </div>
 
