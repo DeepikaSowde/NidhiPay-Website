@@ -298,14 +298,14 @@ export default function KeyFeatures() {
           <div className="flex items-center justify-center gap-4">
             <span
               aria-hidden="true"
-              className="hidden h-px w-14 bg-[#D9EEE5] sm:block"
+              className="h-px w-8 bg-[#D9EEE5] sm:w-14"
             />
             <span className="inline-flex rounded-full bg-[#EAF8F2] px-5 py-1.5 text-xs font-semibold tracking-[2px] text-[#075B43]">
               KEY FEATURES
             </span>
             <span
               aria-hidden="true"
-              className="hidden h-px w-14 bg-[#D9EEE5] sm:block"
+              className="h-px w-8 bg-[#D9EEE5] sm:w-14"
             />
           </div>
 
@@ -317,15 +317,6 @@ export default function KeyFeatures() {
           <p className="mt-3.5 text-[15px] leading-relaxed text-[#53616A] sm:text-[16px]">
             Everything you need to manage loans and collections with confidence.
           </p>
-
-          {/* Decorative green and orange divider */}
-          <div
-            aria-hidden="true"
-            className="mt-5 flex items-center justify-center gap-2"
-          >
-            <span className="h-1 w-8 rounded-full bg-[#087653]" />
-            <span className="h-1 w-8 rounded-full bg-[#F28C28]" />
-          </div>
         </div>
 
         {/* 2x3 Bento Grid */}

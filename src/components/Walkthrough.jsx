@@ -20,7 +20,19 @@ export default function Walkthrough() {
       </div>
 
       <div className="walkthrough-heading">
-        <span className="section-eyebrow">WALKTHROUGH</span>
+        <div className="flex items-center justify-center gap-4">
+          <span
+            aria-hidden="true"
+            className="h-px w-8 bg-[#D9EEE5] sm:w-14"
+          />
+          <span className="inline-flex rounded-full bg-[#EAF8F2] px-5 py-1.5 text-xs font-semibold tracking-[2px] text-[#075B43]">
+            WALKTHROUGH
+          </span>
+          <span
+            aria-hidden="true"
+            className="h-px w-8 bg-[#D9EEE5] sm:w-14"
+          />
+        </div>
 
         <h2>
           Explore the complete system in just a{" "}

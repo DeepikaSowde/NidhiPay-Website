@@ -10,8 +10,14 @@ import {
 import nidhiLogo from "../assets/Logo.png";
 import yazhseyLogo from "../assets/YazhSeyLogo.png";
 
-const Footer = () => {
+const Footer = ({ onNavigate }) => {
   const year = new Date().getFullYear();
+
+  const handleRouteClick = (e, path) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    onNavigate(path);
+  };
 
   return (
     <footer className="relative mt-12 overflow-hidden rounded-t-[36px] bg-[#064E38] text-white sm:rounded-t-[48px] lg:rounded-t-[64px]">
@@ -64,29 +70,71 @@ const Footer = () => {
             </div>
           </div>
 
-{/* Product */}
-<div>
-  <h3 className="mb-4 text-sm font-bold uppercase tracking-[2px] lg:mb-7">
-    Product
-  </h3>
+{/* Quick Links & Information (Side-by-Side) */}
+<div className="grid grid-cols-2 gap-8">
+  {/* Quick Links */}
+  <div>
+    <h3 className="mb-4 text-sm font-bold uppercase tracking-[2px] lg:mb-7">
+      Quick Links
+    </h3>
 
-  <ul className="flex flex-wrap gap-x-5 gap-y-4 text-[15px] text-white/75">
-    {[
-      ["Product Tour", "#product-tour"],
-      ["Features", "#features"],
-      ["Walkthrough", "#walkthrough"],
-      ["Pricing", "#pricing"],
-    ].map(([label, link]) => (
-      <li key={label}>
+    <ul className="space-y-3.5 text-[15px] text-white/75">
+      {[
+        ["Product Tour", "#product-tour"],
+        ["Features", "#features"],
+        ["Walkthrough", "#walkthrough"],
+        ["Pricing", "#pricing"],
+      ].map(([label, link]) => (
+        <li key={label}>
+          <a
+            href={link}
+            onClick={(e) => {
+              e.preventDefault();
+              if (onNavigate && window.location.pathname !== "/") {
+                onNavigate("/", link);
+                return;
+              }
+              const target = document.querySelector(link);
+              if (target) {
+                target.scrollIntoView({ behavior: "smooth" });
+              }
+            }}
+            className="inline-block transition hover:text-[#FFAD62]"
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {/* Information */}
+  <div>
+    <h3 className="mb-4 text-sm font-bold uppercase tracking-[2px] lg:mb-7">
+      Information
+    </h3>
+
+    <ul className="space-y-3.5 text-[15px] text-white/75">
+      <li>
         <a
-          href={link}
-          className="transition hover:text-[#FFAD62]"
+          href="/terms-and-conditions"
+          onClick={(e) => handleRouteClick(e, "/terms-and-conditions")}
+          className="inline-block transition hover:text-[#FFAD62]"
         >
-          {label}
+          Terms &amp; Conditions
         </a>
       </li>
-    ))}
-  </ul>
+      <li>
+        <a
+          href="/policies"
+          onClick={(e) => handleRouteClick(e, "/policies")}
+          className="inline-block transition hover:text-[#FFAD62]"
+        >
+          Privacy Policy
+        </a>
+      </li>
+    </ul>
+  </div>
 </div>
 
 

@@ -60,7 +60,19 @@ export default function HowItWorks() {
     <section id="how-it-works" className="how-section">
       <div className="how-container">
         <div className="how-heading">
-          <span className="how-eyebrow">HOW IT WORKS</span>
+          <div className="flex items-center justify-center gap-4">
+            <span
+              aria-hidden="true"
+              className="h-px w-8 bg-[#D9EEE5] sm:w-14"
+            />
+            <span className="inline-flex rounded-full bg-[#EAF8F2] px-5 py-1.5 text-xs font-semibold tracking-[2px] text-[#075B43]">
+              HOW IT WORKS
+            </span>
+            <span
+              aria-hidden="true"
+              className="h-px w-8 bg-[#D9EEE5] sm:w-14"
+            />
+          </div>
           <h2>Simple steps. Smarter finance.</h2>
           <p>
             Everything you need to manage your lending business,

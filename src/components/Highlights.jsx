@@ -1,10 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   FileText,
   CalendarDays,
   BellRing,
   Zap,
 } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const highlights = [
   { icon: FileText, title: "Zero Paper Registers" },
@@ -15,24 +19,50 @@ const highlights = [
 
 const Highlights = () => {
   const sectionRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const headingRef = useRef(null);
+  const cardRefs = useRef([]);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
+    if (prefersReducedMotion) {
+      return;
     }
 
-    return () => observer.disconnect();
+    const ctx = gsap.context(() => {
+      gsap.set(headingRef.current, { y: 40, opacity: 0 });
+      gsap.set(cardRefs.current, { x: -64, opacity: 0 });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 82%",
+          end: "bottom 15%",
+          toggleActions: "restart reset restart reset",
+        },
+      });
+
+      tl.to(headingRef.current, {
+        y: 0,
+        opacity: 1,
+        duration: 0.75,
+        ease: "power3.out",
+      }).to(
+        cardRefs.current,
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.75,
+          stagger: 0.16,
+          ease: "power3.out",
+        },
+        "-=0.45"
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -41,18 +71,21 @@ const Highlights = () => {
       className="w-full overflow-x-hidden bg-white px-5 py-20 sm:px-8 lg:px-12"
     >
       <div className="mx-auto max-w-[1120px]">
-
         {/* Heading */}
-        <div
-          className={`mb-14 text-center transition-all duration-1000 ease-out ${
-            isVisible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-10 opacity-0"
-          }`}
-        >
-          <span className="inline-flex rounded-full bg-[#eaf6ed] px-5 py-2 text-xs tracking-[2px] text-[#176447]">
-            HIGHLIGHTS
-          </span>
+        <div ref={headingRef} className="mb-14 text-center">
+          <div className="flex items-center justify-center gap-4">
+            <span
+              aria-hidden="true"
+              className="h-px w-8 bg-[#D9EEE5] sm:w-14"
+            />
+            <span className="inline-flex rounded-full bg-[#EAF8F2] px-5 py-1.5 text-xs font-semibold tracking-[2px] text-[#075B43]">
+              HIGHLIGHTS
+            </span>
+            <span
+              aria-hidden="true"
+              className="h-px w-8 bg-[#D9EEE5] sm:w-14"
+            />
+          </div>
 
           <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#064E38] sm:text-4xl">
             Why <span className="text-[#C65A19]">NidhiPay</span>
@@ -67,12 +100,12 @@ const Highlights = () => {
             return (
               <div
                 key={item.title}
-                style={{
-                  animationDelay: `${index * 160}ms`,
+                ref={(el) => {
+                  cardRefs.current[index] = el;
                 }}
-                className="highlight-card-slide group flex min-h-[205px] flex-col items-center justify-center rounded-[26px] border border-[#e5ebe7] bg-white px-5 py-8 text-center
+                className="group flex min-h-[205px] flex-col items-center justify-center rounded-[26px] border border-[#e5ebe7] bg-white px-5 py-8 text-center
                   shadow-[8px_8px_20px_rgba(0,0,0,0.16),-5px_-5px_16px_rgba(0,0,0,0.04)]
-                  transition-all duration-300 ease-out
+                  transition-[box-shadow,transform] duration-300 ease-out
                   hover:-translate-y-3
                   hover:shadow-[12px_16px_28px_rgba(0,0,0,0.22),-5px_-5px_16px_rgba(0,0,0,0.04)]"
               >
@@ -94,7 +127,7 @@ const Highlights = () => {
                 </div>
 
                 {/* Heading */}
-                <h3 className="text-[17px] font-bold leading-snug text-[#073f2d] sm:text-lg transition-colors duration-300 group-hover:text-[#C65A19]">
+                <h3 className="text-[17px] font-bold leading-snug text-[#073f2d] transition-colors duration-300 group-hover:text-[#C65A19] sm:text-lg">
                   {item.title}
                 </h3>
               </div>

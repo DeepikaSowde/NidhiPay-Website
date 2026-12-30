@@ -1,5 +1,6 @@
-
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   BookOpen,
   Search,
@@ -14,6 +15,8 @@ import {
   X,
   ShieldCheck,
 } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const problems = [
   { icon: BookOpen, text: "Notebooks for customer details" },
@@ -53,24 +56,147 @@ const solutions = [
 
 export default function ProblemSection() {
   const sectionRef = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const headingRef = useRef(null);
+  const beforeRef = useRef(null);
+  const problemRefs = useRef([]);
+  const arrowRef = useRef(null);
+  const afterRef = useRef(null);
+  const chartCardRef = useRef(null);
+  const barRefs = useRef([]);
+  const lineRef = useRef(null);
+  const lineArrowRef = useRef(null);
+  const solutionRefs = useRef([]);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12 }
-    );
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
+    if (prefersReducedMotion) {
+      return;
     }
 
-    return () => observer.disconnect();
+    const ctx = gsap.context(() => {
+      gsap.set(headingRef.current, { y: 32, opacity: 0 });
+      gsap.set(beforeRef.current, { x: -32, opacity: 0 });
+      gsap.set(problemRefs.current, { x: -20, opacity: 0 });
+      gsap.set(arrowRef.current, { x: -22, scale: 0.6, opacity: 0 });
+      gsap.set(afterRef.current, { scale: 0.94, opacity: 0 });
+      gsap.set(chartCardRef.current, { y: 24, scale: 0.94, opacity: 0 });
+      gsap.set(barRefs.current, { scaleY: 0, transformOrigin: "50% 100%" });
+      gsap.set(lineRef.current, { strokeDashoffset: 250 });
+      gsap.set(lineArrowRef.current, { opacity: 0 });
+      gsap.set(solutionRefs.current, { y: 28, opacity: 0 });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 82%",
+          end: "bottom 15%",
+          toggleActions: "restart reset restart reset",
+        },
+      });
+
+      tl.to(headingRef.current, {
+        y: 0,
+        opacity: 1,
+        duration: 0.6,
+        ease: "power3.out",
+      })
+        .to(
+          beforeRef.current,
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.55,
+            ease: "power3.out",
+          },
+          "-=0.3"
+        )
+        .to(
+          problemRefs.current,
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.45,
+            stagger: 0.08,
+            ease: "power2.out",
+          },
+          "-=0.3"
+        )
+        .to(
+          arrowRef.current,
+          {
+            x: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.45,
+            ease: "back.out(1.7)",
+          },
+          "-=0.25"
+        )
+        .to(
+          afterRef.current,
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.55,
+            ease: "power2.out",
+          },
+          "-=0.25"
+        )
+        .to(
+          chartCardRef.current,
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.5,
+            ease: "power2.out",
+          },
+          "-=0.35"
+        )
+        .to(
+          barRefs.current,
+          {
+            scaleY: 1,
+            duration: 0.45,
+            stagger: 0.06,
+            ease: "power2.out",
+          },
+          "-=0.25"
+        )
+        .to(
+          lineRef.current,
+          {
+            strokeDashoffset: 0,
+            duration: 0.85,
+            ease: "power2.inOut",
+          },
+          "-=0.25"
+        )
+        .to(
+          lineArrowRef.current,
+          {
+            opacity: 1,
+            duration: 0.2,
+          },
+          "-=0.1"
+        )
+        .to(
+          solutionRefs.current,
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            stagger: 0.1,
+            ease: "power3.out",
+          },
+          0.35
+        );
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -84,19 +210,21 @@ export default function ProblemSection() {
       <div className="pointer-events-none absolute -bottom-32 -left-24 -z-10 h-72 w-72 rounded-full bg-[#fff0e2] opacity-60 blur-3xl" />
 
       <div className="mx-auto max-w-[1320px]">
-
         {/* Heading */}
-        <div
-          className={`mb-11 text-center transition-all duration-700 ease-out ${
-            visible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-8 opacity-0"
-          }`}
-        >
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#dceee3] bg-[#eff8f2] px-5 py-2 text-[11px] font-semibold tracking-[1.8px] text-[#176447] sm:text-xs">
-            <span className="text-[#e77b23]">✦</span>
-            THE TRANSFORMATION
-          </span>
+        <div ref={headingRef} className="mb-11 text-center">
+          <div className="flex items-center justify-center gap-4">
+            <span
+              aria-hidden="true"
+              className="h-px w-8 bg-[#D9EEE5] sm:w-14"
+            />
+            <span className="inline-flex rounded-full bg-[#EAF8F2] px-5 py-1.5 text-xs font-semibold tracking-[2px] text-[#075B43]">
+              THE TRANSFORMATION
+            </span>
+            <span
+              aria-hidden="true"
+              className="h-px w-8 bg-[#D9EEE5] sm:w-14"
+            />
+          </div>
 
           <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-[#064E38] sm:text-4xl lg:text-[46px]">
             From manual to{" "}
@@ -107,26 +235,18 @@ export default function ProblemSection() {
             Replace everyday financial challenges with smarter,
             simpler management using NidhiPay.
           </p>
-
-          <div className="mx-auto mt-6 h-[3px] w-14 rounded-full bg-[#ed8a32]" />
         </div>
 
         {/* Main Layout */}
         <div className="grid grid-cols-1 items-stretch gap-5 xl:grid-cols-[1fr_1.08fr]">
-
           {/* BEFORE AND AFTER PANEL */}
-          <div
-            className={`relative min-h-[390px] overflow-hidden rounded-[26px] border border-[#e7ece8] bg-[#f5f7f5] shadow-[0_12px_35px_rgba(7,63,46,0.09)] transition-all duration-700 ease-out ${
-              visible
-                ? "translate-x-0 opacity-100"
-                : "-translate-x-8 opacity-0"
-            }`}
-          >
-            <div className="grid min-h-[390px] grid-cols-2">
-
+          <div className="relative min-h-[390px] overflow-hidden rounded-[26px] border border-[#e7ece8] bg-[#f5f7f5] shadow-[0_12px_35px_rgba(7,63,46,0.09)]">
+            <div className="grid min-h-[390px] grid-cols-1 md:grid-cols-2">
               {/* BEFORE */}
-              <div className="flex flex-col px-3 py-5 sm:px-5 sm:py-6 lg:px-6">
-
+              <div
+                ref={beforeRef}
+                className="flex flex-col px-3 py-5 sm:px-5 sm:py-6 lg:px-6"
+              >
                 <div className="mb-5 flex items-center gap-2.5 rounded-xl border border-[#e5e9e6] bg-white p-3">
                   <span className="h-3 w-3 shrink-0 rounded-full bg-[#a6afb0]" />
 
@@ -147,14 +267,10 @@ export default function ProblemSection() {
                     return (
                       <div
                         key={problem.text}
-                        style={{
-                          transitionDelay: `${300 + index * 120}ms`,
+                        ref={(el) => {
+                          problemRefs.current[index] = el;
                         }}
-                        className={`flex min-h-[61px] items-center gap-2.5 rounded-xl border border-[#e9eeea] bg-white px-2.5 py-2.5 shadow-[0_3px_10px_rgba(0,0,0,0.035)] transition-all duration-700 hover:border-[#f0d7c2] sm:gap-3 sm:px-3 ${
-                          visible
-                            ? "translate-x-0 opacity-100"
-                            : "-translate-x-5 opacity-0"
-                        }`}
+                        className="flex min-h-[61px] items-center gap-2.5 rounded-xl border border-[#e9eeea] bg-white px-2.5 py-2.5 shadow-[0_3px_10px_rgba(0,0,0,0.035)] transition-colors duration-300 hover:border-[#f0d7c2] sm:gap-3 sm:px-3"
                       >
                         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f1f3f1] text-[#75817a] sm:h-10 sm:w-10">
                           <Icon size={18} strokeWidth={1.9} />
@@ -175,8 +291,10 @@ export default function ProblemSection() {
               </div>
 
               {/* AFTER */}
-              <div className="relative flex flex-col overflow-hidden bg-[#07543a] px-3 py-5 text-white sm:px-5 sm:py-6 lg:px-6">
-
+              <div
+                ref={afterRef}
+                className="relative flex flex-col overflow-hidden bg-[#07543a] px-3 py-5 text-white sm:px-5 sm:py-6 lg:px-6"
+              >
                 {/* Green background decoration */}
                 <div className="pointer-events-none absolute -right-20 -top-16 h-56 w-56 rounded-full bg-[#16885b] opacity-50" />
                 <div className="pointer-events-none absolute -bottom-28 -left-10 h-52 w-52 rounded-full bg-[#08764d] opacity-70" />
@@ -198,28 +316,20 @@ export default function ProblemSection() {
                 </div>
 
                 <div className="relative z-20 flex flex-1 flex-col justify-center">
-
                   {/* Chart Illustration */}
                   <div
-                    className={`relative mx-auto w-[90%] max-w-[240px] rounded-[19px] border border-white/70 bg-white p-3 shadow-[0_12px_30px_rgba(0,0,0,0.18)] transition-all duration-700 ${
-                      visible
-                        ? "translate-y-0 scale-100 opacity-100"
-                        : "translate-y-7 scale-95 opacity-0"
-                    }`}
-                    style={{ transitionDelay: "650ms" }}
+                    ref={chartCardRef}
+                    className="relative mx-auto w-[90%] max-w-[240px] rounded-[19px] border border-white/70 bg-white p-3 shadow-[0_12px_30px_rgba(0,0,0,0.18)]"
                   >
                     <div className="relative flex h-[100px] items-end justify-around gap-1.5 px-3 pb-2 pt-6">
-
                       {[20, 32, 45, 58, 75, 94].map((height, index) => (
                         <div
                           key={index}
-                          style={{
-                            height: `${height}%`,
-                            transitionDelay: `${850 + index * 100}ms`,
+                          ref={(el) => {
+                            barRefs.current[index] = el;
                           }}
-                          className={`w-[13%] origin-bottom rounded-t-sm bg-[#20a879] transition-transform duration-700 ${
-                            visible ? "scale-y-100" : "scale-y-0"
-                          }`}
+                          style={{ height: `${height}%` }}
+                          className="w-[13%] origin-bottom rounded-t-sm bg-[#20a879]"
                         />
                       ))}
 
@@ -229,24 +339,20 @@ export default function ProblemSection() {
                         fill="none"
                       >
                         <path
+                          ref={lineRef}
                           d="M 8 85 Q 75 75 120 43 T 205 5"
                           stroke="#ed8528"
                           strokeWidth="5"
                           strokeLinecap="round"
                           strokeDasharray="250"
-                          strokeDashoffset={visible ? "0" : "250"}
-                          style={{
-                            transition: "stroke-dashoffset 1.4s ease 1.1s",
-                          }}
                         />
                         <path
+                          ref={lineArrowRef}
                           d="M 187 8 L 207 4 L 201 24"
                           stroke="#ed8528"
                           strokeWidth="5"
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          opacity={visible ? 1 : 0}
-                          style={{ transition: "opacity .4s 2s" }}
                         />
                       </svg>
 
@@ -279,28 +385,26 @@ export default function ProblemSection() {
             </div>
 
             {/* Center Transformation Arrow */}
-            <div className="absolute left-1/2 top-1/2 z-30 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[4px] border-white bg-[#f28a08] text-white shadow-[0_4px_15px_rgba(0,0,0,0.18)] sm:h-12 sm:w-12">
+            <div
+              ref={arrowRef}
+              className="absolute left-1/2 top-1/2 z-30 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 rotate-90 items-center justify-center rounded-full border-[4px] border-white bg-[#f28a08] text-white shadow-[0_4px_15px_rgba(0,0,0,0.18)] sm:h-12 sm:w-12 md:rotate-0"
+            >
               <ArrowRight size={22} strokeWidth={2.8} />
             </div>
           </div>
 
           {/* SOLUTION CARDS */}
-          <div className="grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-3">
-
+          <div className="grid grid-cols-1 gap-3.5 min-[380px]:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {solutions.map((solution, index) => {
               const Icon = solution.icon;
 
               return (
                 <div
                   key={solution.title}
-                  style={{
-                    transitionDelay: `${650 + index * 120}ms`,
+                  ref={(el) => {
+                    solutionRefs.current[index] = el;
                   }}
-                  className={`group relative flex min-h-[165px] flex-col justify-between overflow-hidden rounded-[21px] border border-[#dfeee4] bg-[#f5faf6] p-4 shadow-[0_7px_20px_rgba(7,63,46,0.08)] transition-all duration-700 ease-out hover:-translate-y-2 hover:border-[#acd9bd] hover:bg-[#edf7f0] hover:shadow-[0_14px_28px_rgba(7,63,46,0.14)] sm:min-h-[180px] sm:p-5 ${
-                    visible
-                      ? "translate-y-0 opacity-100"
-                      : "translate-y-8 opacity-0"
-                  }`}
+                  className="group relative flex min-h-[165px] flex-col justify-between overflow-hidden rounded-[21px] border border-[#dfeee4] bg-[#f5faf6] p-4 shadow-[0_7px_20px_rgba(7,63,46,0.08)] transition-[box-shadow,border-color,background-color,transform] duration-300 ease-out hover:-translate-y-2 hover:border-[#acd9bd] hover:bg-[#edf7f0] hover:shadow-[0_14px_28px_rgba(7,63,46,0.14)] sm:min-h-[180px] sm:p-5"
                 >
                   {/* Small orange accent */}
                   <div className="absolute right-0 top-0 h-[3px] w-10 rounded-bl-full bg-[#ed8a32] opacity-80 transition-all duration-300 group-hover:w-16" />

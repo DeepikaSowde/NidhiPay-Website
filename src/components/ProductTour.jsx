@@ -7,7 +7,6 @@ import {
   BookOpen,
   BellRing,
   Check,
-  Globe,
 } from "lucide-react";
 import "./ProductTour.css";
 
@@ -74,7 +73,7 @@ const modules = [
     slug: "loans/create",
     title: "Streamlined Loan Creation",
     description:
-      "Create new loans with principal, document charges, vehicle, and referral details—automatically updating your entire system.",
+      "Create new loans with principal, document charges, vehicle, and referral details, automatically updating your entire system.",
     benefits: [
       "Tracks every vehicle as an asset against its loan",
       "Supports mid-way closure, foreclosure, and reloan workflows",
@@ -189,9 +188,19 @@ export default function ProductTour() {
       >
         {/* Section Heading */}
         <div className="mx-auto max-w-[740px] text-center">
-          <span className="inline-flex rounded-full bg-[#eaf6ed] px-5 py-2 text-xs font-medium tracking-[2px] text-[#075B43]">
-            EXPLORE NIDHIPAY
-          </span>
+          <div className="flex items-center justify-center gap-4">
+            <span
+              aria-hidden="true"
+              className="h-px w-8 bg-[#D9EEE5] sm:w-14"
+            />
+            <span className="inline-flex rounded-full bg-[#EAF8F2] px-5 py-1.5 text-xs font-semibold tracking-[2px] text-[#075B43]">
+              EXPLORE NIDHIPAY
+            </span>
+            <span
+              aria-hidden="true"
+              className="h-px w-8 bg-[#D9EEE5] sm:w-14"
+            />
+          </div>
 
           <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#064E38] sm:text-4xl lg:text-[40px] lg:leading-[1.18]">
             Everything Your{" "}
@@ -236,11 +245,7 @@ export default function ProductTour() {
           </div>
 
           {/* Subtle Language Toggle */}
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e3ede8] bg-[#f7fbf9] p-1 text-xs">
-            <span className="flex items-center gap-1 pl-2 pr-1 text-[#52645e]">
-              <Globe size={13} />
-              UI:
-            </span>
+          <div className="inline-flex items-center gap-1 rounded-full border border-[#e3ede8] bg-[#f7fbf9] p-1 text-xs">
             <button
               type="button"
               onClick={() => setLanguage("en")}
@@ -291,18 +296,18 @@ export default function ProductTour() {
             {/* Browser Window Frame */}
             <div className="relative overflow-hidden rounded-[20px] border border-[#dce8e1] bg-white shadow-[0_20px_50px_-12px_rgba(7,91,67,0.14),0_8px_20px_-8px_rgba(0,0,0,0.06)]">
               {/* Browser Top Bar */}
-              <div className="flex items-center justify-between border-b border-[#eaf1ed] bg-[#f8fbf9] px-4 py-3">
-                <div className="flex items-center gap-1.5">
+              <div className="flex items-center justify-between gap-2 border-b border-[#eaf1ed] bg-[#f8fbf9] px-3 py-3 sm:px-4">
+                <div className="flex shrink-0 items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#e2e8e4]" />
                   <span className="h-2.5 w-2.5 rounded-full bg-[#e2e8e4]" />
                   <span className="h-2.5 w-2.5 rounded-full bg-[#e2e8e4]" />
                 </div>
 
-                <div className="rounded-md border border-[#e3ece7] bg-white px-3 py-1 text-[11px] font-medium text-[#5c7068]">
+                <div className="min-w-0 max-w-[190px] truncate rounded-md border border-[#e3ece7] bg-white px-2.5 py-1 text-[11px] font-medium text-[#5c7068] sm:max-w-none sm:px-3">
                   app.nidhipay.in/{activeModule.slug}
                 </div>
 
-                <div className="w-8" aria-hidden="true" />
+                <div className="hidden w-8 shrink-0 sm:block" aria-hidden="true" />
               </div>
 
               {/* Screenshot Container */}

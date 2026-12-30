@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Settings,
   Users,
@@ -7,6 +9,8 @@ import {
   ChevronRight,
   TrendingUp,
 } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const features = [
   {
@@ -33,24 +37,113 @@ const features = [
 
 export default function AboutSection() {
   const sectionRef = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const labelRef = useRef(null);
+  const headingTextRef = useRef(null);
+  const leftCardRef = useRef(null);
+  const flipperRef = useRef(null);
+  const rightCardRef = useRef(null);
+  const featureRowRefs = useRef([]);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
+    if (prefersReducedMotion) {
+      return;
     }
 
-    return () => observer.disconnect();
+    const ctx = gsap.context(() => {
+      gsap.set(labelRef.current, { y: 20, opacity: 0 });
+      gsap.set(headingTextRef.current, { y: 28, opacity: 0 });
+      gsap.set(leftCardRef.current, { y: 36, opacity: 0 });
+      gsap.set(rightCardRef.current, { y: 36, opacity: 0 });
+      gsap.set(featureRowRefs.current, { x: 20, opacity: 0 });
+
+      // Section-wise scroll-triggered entrance
+      const entranceTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 82%",
+          end: "bottom 15%",
+          toggleActions: "restart reset restart reset",
+        },
+      });
+
+      entranceTl
+        .to(labelRef.current, {
+          y: 0,
+          opacity: 1,
+          duration: 0.45,
+          ease: "power3.out",
+        })
+        .to(
+          headingTextRef.current,
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.55,
+            ease: "power3.out",
+          },
+          "-=0.25"
+        )
+        .to(
+          leftCardRef.current,
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            ease: "power3.out",
+          },
+          "-=0.25"
+        )
+        .to(
+          rightCardRef.current,
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            ease: "power3.out",
+          },
+          "-=0.45"
+        )
+        .to(
+          featureRowRefs.current,
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.45,
+            stagger: 0.09,
+            ease: "power2.out",
+          },
+          "-=0.35"
+        );
+
+      // Automatic 360-degree 3D Y-axis card flip repeating at intervals while in view
+      const flipTl = gsap.timeline({
+        repeat: -1,
+        repeatDelay: 3,
+        delay: 0.9,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 82%",
+          end: "bottom 15%",
+          toggleActions: "restart reset restart reset",
+        },
+      });
+
+      flipTl.fromTo(
+        flipperRef.current,
+        { rotationY: 0 },
+        {
+          rotationY: 360,
+          duration: 1.8,
+          ease: "power2.inOut",
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -71,84 +164,80 @@ export default function AboutSection() {
 
       <div className="relative mx-auto max-w-[1160px]">
         {/* Centered Section Header */}
-        <div
-          className={`mx-auto max-w-[720px] text-center transition-all duration-700 motion-reduce:transition-none ${
-            visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-          }`}
-        >
-          <div className="flex items-center justify-center gap-4">
+        <div className="mx-auto max-w-[720px] text-center">
+          <div ref={labelRef} className="flex items-center justify-center gap-4">
             <span
               aria-hidden="true"
-              className="hidden h-px w-14 bg-[#D9EEE5] sm:block"
+              className="h-px w-8 bg-[#D9EEE5] sm:w-14"
             />
             <span className="inline-flex rounded-full bg-[#EAF8F2] px-5 py-1.5 text-xs font-semibold tracking-[2px] text-[#075B43]">
               ABOUT NIDHIPAY
             </span>
             <span
               aria-hidden="true"
-              className="hidden h-px w-14 bg-[#D9EEE5] sm:block"
+              className="h-px w-8 bg-[#D9EEE5] sm:w-14"
             />
           </div>
 
-          <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#064E38] sm:text-4xl lg:text-[42px]">
-            What Is <span className="text-[#C65A19]">NidhiPay?</span>
-          </h2>
+          <div ref={headingTextRef}>
+            <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#064E38] sm:text-4xl lg:text-[42px]">
+              What Is <span className="text-[#C65A19]">NidhiPay?</span>
+            </h2>
 
-          <p className="mt-3.5 text-[15px] leading-relaxed text-[#52645e] sm:text-[16px]">
-            A smart and simple web &amp; mobile application for finance
-            companies of every size.
-          </p>
-
-          <div
-            aria-hidden="true"
-            className="mt-5 flex items-center justify-center gap-2"
-          >
-            <span className="h-1 w-8 rounded-full bg-[#087653]" />
-            <span className="h-1 w-8 rounded-full bg-[#F28C28]" />
+            <p className="mt-3.5 text-[15px] leading-relaxed text-[#52645e] sm:text-[16px]">
+              A smart and simple web &amp; mobile application for finance
+              companies of every size.
+            </p>
           </div>
         </div>
 
         {/* Two-Column Layout */}
         <div className="mt-12 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[1.25fr_0.95fr]">
-          {/* LEFT - DEEP EMERALD INFORMATION CARD */}
+          {/* LEFT - DEEP EMERALD INFORMATION CARD WITH AUTOMATIC 360° 3D FLIP */}
           <div
-            className={`relative flex flex-col justify-center overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-[#064b36] via-[#075B43] to-[#053d2c] p-7 text-white shadow-[0_20px_45px_-14px_rgba(6,75,54,0.34),0_6px_16px_rgba(6,75,54,0.14)] transition-all duration-700 hover:-translate-y-0.5 motion-reduce:transition-none sm:p-10 ${
-              visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-            }`}
+            ref={leftCardRef}
+            style={{ perspective: "1200px" }}
+            className="flex"
           >
-            {/* Subtle Radial Highlight */}
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-[#10966B]/25 blur-3xl"
-            />
+              ref={flipperRef}
+              style={{
+                transformStyle: "preserve-3d",
+                backfaceVisibility: "visible",
+              }}
+              className="relative flex w-full flex-col justify-center overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-[#064b36] via-[#075B43] to-[#053d2c] p-7 text-white shadow-[0_20px_45px_-14px_rgba(6,75,54,0.34),0_6px_16px_rgba(6,75,54,0.14)] sm:p-10"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-[#10966B]/25 blur-3xl"
+              />
 
-            {/* Left Text Content */}
-            <div className="relative z-10">
-              <h3 className="text-2xl font-bold tracking-tight text-white sm:text-[28px]">
-                What Is <span className="text-[#F28C28]">NidhiPay?</span>
-              </h3>
+              <div className="relative z-10">
+                <h3 className="text-2xl font-bold tracking-tight text-white sm:text-[28px]">
+                  What Is <span className="text-[#F28C28]">NidhiPay?</span>
+                </h3>
 
-              <p className="mt-4 text-[14px] leading-[1.8] text-white/85 sm:text-[15px]">
-                NidhiPay is a web and mobile application for finance companies
-                of every size. From adding a customer and creating a loan to
-                collecting EMIs, tracking the ledger and reporting, it covers the
-                day-to-day work of your lending business. It is built for
-                vehicle financing, with every vehicle tracked as an asset
-                against its loan.
-              </p>
+                <p className="mt-4 text-[14px] leading-[1.8] text-white/85 sm:text-[15px]">
+                  NidhiPay is a web and mobile application for finance companies
+                  of every size. From adding a customer and creating a loan to
+                  collecting EMIs, tracking the ledger and reporting, it covers
+                  the day-to-day work of your lending business. It is built for
+                  vehicle financing, with every vehicle tracked as an asset
+                  against its loan.
+                </p>
 
-              <div className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.08] px-4 py-2 text-xs font-semibold text-white/95 backdrop-blur-sm sm:text-[13px]">
-                <TrendingUp size={15} className="text-[#F28C28]" />
-                <span>Smarter Finance. Stronger Business.</span>
+                <div className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.08] px-4 py-2 text-xs font-semibold text-white/95 backdrop-blur-sm sm:text-[13px]">
+                  <TrendingUp size={15} className="text-[#F28C28]" />
+                  <span>Smarter Finance. Stronger Business.</span>
+                </div>
               </div>
             </div>
           </div>
 
           {/* RIGHT - WHITE NEUMORPHIC + GLASSMORPHIC FEATURES CARD */}
           <div
-            className={`flex flex-col justify-center rounded-[28px] border border-[#E2EFE8] bg-white/95 p-5 shadow-[8px_14px_30px_rgba(6,75,54,0.08),-6px_-6px_20px_rgba(255,255,255,0.9),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-sm transition-all duration-700 delay-150 motion-reduce:transition-none sm:p-7 ${
-              visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-            }`}
+            ref={rightCardRef}
+            className="flex flex-col justify-center rounded-[28px] border border-[#E2EFE8] bg-white/95 p-5 shadow-[8px_14px_30px_rgba(6,75,54,0.08),-6px_-6px_20px_rgba(255,255,255,0.9),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-sm sm:p-7"
           >
             <div className="divide-y divide-[#EDF4F0]">
               {features.map((feature, index) => {
@@ -158,14 +247,10 @@ export default function AboutSection() {
                 return (
                   <div
                     key={feature.text}
-                    style={{
-                      transitionDelay: visible ? `${220 + index * 90}ms` : "0ms",
+                    ref={(el) => {
+                      featureRowRefs.current[index] = el;
                     }}
-                    className={`group flex items-center justify-between gap-4 rounded-xl px-2 py-4 transition-all duration-300 first:pt-2 last:pb-2 hover:bg-[#F6FBF8] motion-reduce:transition-none ${
-                      visible
-                        ? "translate-x-0 opacity-100"
-                        : "translate-x-4 opacity-0"
-                    }`}
+                    className="group flex items-center justify-between gap-4 rounded-xl px-2 py-4 transition-colors duration-300 first:pt-2 last:pb-2 hover:bg-[#F6FBF8]"
                   >
                     <div className="flex items-center gap-4">
                       <div
