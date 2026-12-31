@@ -16,6 +16,7 @@ import {
   Languages,
   Lock,
   Mail,
+  MapPin,
   MessageSquare,
   Monitor,
   MoreHorizontal,
@@ -26,6 +27,7 @@ import {
   Users,
 } from "lucide-react";
 import Footer from "./Footer";
+import { submitDemoRequest, wakeLeadServer } from "../leadsApi";
 
 const MANAGEMENT_OPTIONS = [
   { label: "Existing Software", icon: Monitor },
@@ -124,18 +126,28 @@ export default function BookDemoPage({ onBack }) {
     email: "",
     mobile: "",
     companyName: "",
+    city: "",
     preferredDate: "",
     preferredTime: "",
     currentManagement: "",
     businessType: "",
     hearAbout: "",
     additionalInfo: "",
+    consent: false,
+    website: "",
   });
 
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [serverError, setServerError] = useState("");
+  const [result, setResult] = useState(null); // { status, email }
 
   const todayISO = getTodayISO();
+
+  useEffect(() => {
+    wakeLeadServer();
+  }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -280,6 +292,10 @@ export default function BookDemoPage({ onBack }) {
       newErrors.companyName = "Company / Business name is required.";
     }
 
+    if (!formData.city.trim()) {
+      newErrors.city = "City is required.";
+    }
+
     if (!formData.preferredDate) {
       newErrors.preferredDate = "Please select a preferred date.";
     } else if (formData.preferredDate < todayISO) {
@@ -299,16 +315,28 @@ export default function BookDemoPage({ onBack }) {
       newErrors.hearAbout = "Please select how you heard about NidhiPay.";
     }
 
+    if (!formData.consent) {
+      newErrors.consent = "Please agree so our team can contact you.";
+    }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (submitted) return;
+    if (submitted || sending) return;
+    if (!validate()) return;
 
-    if (validate()) {
+    setSending(true);
+    setServerError("");
+    try {
+      setResult(await submitDemoRequest(formData));
       setSubmitted(true);
+    } catch (error) {
+      setServerError(error.message);
+    } finally {
+      setSending(false);
     }
   };
 
@@ -724,6 +752,36 @@ export default function BookDemoPage({ onBack }) {
                     </p>
                   )}
                 </div>
+
+                {/* City */}
+                <div className="sm:col-span-2">
+                  <label
+                    htmlFor="city"
+                    className="mb-1.5 block text-[12.5px] font-semibold text-[#064E38]"
+                  >
+                    City <span className="text-[#DC2626]">*</span>
+                  </label>
+                  <div className="relative">
+                    <MapPin
+                      size={16}
+                      className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B7C74]"
+                    />
+                    <input
+                      id="city"
+                      type="text"
+                      maxLength={80}
+                      value={formData.city}
+                      onChange={(e) => handleFieldChange("city", e.target.value)}
+                      placeholder="Enter your city"
+                      className={`${inputBaseClass(errors.city)} pl-10 pr-3.5`}
+                    />
+                  </div>
+                  {errors.city && (
+                    <p className="mt-1 text-[11.5px] font-medium text-[#DC2626]">
+                      {errors.city}
+                    </p>
+                  )}
+                </div>
               </div>
             </div>
 
@@ -933,6 +991,7 @@ export default function BookDemoPage({ onBack }) {
               </label>
               <textarea
                 id="additionalInfo"
+                maxLength={2000}
                 rows={3}
                 value={formData.additionalInfo}
                 onChange={(e) =>
@@ -943,13 +1002,57 @@ export default function BookDemoPage({ onBack }) {
               />
             </div>
 
+            {/* Hidden from people; bots that fill it are ignored. */}
+            <div className="hidden" aria-hidden="true">
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={formData.website}
+                onChange={(e) => handleFieldChange("website", e.target.value)}
+              />
+            </div>
+
+            {/* Consent */}
+            <div>
+              <label className="flex cursor-pointer items-start gap-2.5 text-[12.5px] leading-relaxed text-[#52645e]">
+                <input
+                  id="consent"
+                  type="checkbox"
+                  checked={formData.consent}
+                  onChange={(e) =>
+                    handleFieldChange("consent", e.target.checked)
+                  }
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-[#087653]"
+                />
+                <span>
+                  I agree to be contacted by YazhSey Technologies about NidhiPay
+                  by phone, WhatsApp and email.
+                </span>
+              </label>
+              {errors.consent && (
+                <p className="mt-1 text-[11.5px] font-medium text-[#DC2626]">
+                  {errors.consent}
+                </p>
+              )}
+            </div>
+
             {/* Primary CTA */}
             <div>
+              {serverError && (
+                <p
+                  role="alert"
+                  className="mb-3 rounded-xl border border-[#F3C2C2] bg-[#FEF3F3] px-3.5 py-2.5 text-[12.5px] font-medium text-[#B42318]"
+                >
+                  {serverError}
+                </p>
+              )}
               <button
                 type="submit"
-                disabled={submitted}
+                disabled={submitted || sending}
                 className={`inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_12px_24px_-6px_rgba(6,78,56,0.45)] transition-all duration-200 ${
-                  submitted
+                  submitted || sending
                     ? "cursor-default bg-[#087653]/75"
                     : "bg-gradient-to-b from-[#087653] to-[#054D37] hover:-translate-y-0.5 hover:shadow-[0_16px_28px_-6px_rgba(6,78,56,0.55)]"
                 }`}
@@ -958,9 +1061,11 @@ export default function BookDemoPage({ onBack }) {
                 <span>
                   {submitted
                     ? "Demo Request Submitted"
-                    : "Request My Free Demo"}
+                    : sending
+                      ? "Sending..."
+                      : "Request My Free Demo"}
                 </span>
-                {!submitted && <ArrowRight size={17} />}
+                {!submitted && !sending && <ArrowRight size={17} />}
               </button>
 
               <p className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[11.5px] text-[#6B7C74]">
@@ -1020,6 +1125,20 @@ export default function BookDemoPage({ onBack }) {
               Thank you for choosing NidhiPay. Our team will contact you shortly
               to arrange your personalized walkthrough.
             </p>
+
+            {result?.status === "sent" && (
+              <p className="mt-2.5 text-[13px] leading-relaxed text-[#52645e]">
+                We also sent a link to{" "}
+                <b className="break-all text-[#064E38]">{result.email}</b>. Open
+                it to start your free demo login.
+              </p>
+            )}
+            {result?.status === "already_verified" && (
+              <p className="mt-2.5 text-[13px] leading-relaxed text-[#52645e]">
+                <b className="break-all text-[#064E38]">{result.email}</b>{" "}
+                already has a demo login. Please check your earlier email.
+              </p>
+            )}
 
             <button
               type="button"
