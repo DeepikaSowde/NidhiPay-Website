@@ -3,7 +3,7 @@
 // another server.
 const API_URL = (
   import.meta.env.VITE_LEADS_API_URL ||
-  "https://autofinancefinalversion.onrender.com/api"
+  "https://nidhipay.yazhsey.in/api"
 ).replace(/\/+$/, "");
 
 const TIMEOUT_MS = 90 * 1000;
