@@ -46,7 +46,7 @@ export const wakeLeadServer = () => {
   fetch(`${API_URL}/health`).catch(() => {});
 };
 
-// Resolves to { status: "sent" | "already_verified" | "email_failed", email }.
+// Saves the request for the sales team, who call back. No email is sent.
 export const submitDemoRequest = async (form) => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -66,6 +66,7 @@ export const submitDemoRequest = async (form) => {
           city: form.city.trim(),
           consent: form.consent,
           website: form.website,
+          callback: true,
           source: adSource.source,
           utm: adSource.utm,
           details: {

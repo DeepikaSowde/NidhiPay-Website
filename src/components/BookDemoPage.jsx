@@ -141,7 +141,6 @@ export default function BookDemoPage({ onBack }) {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [serverError, setServerError] = useState("");
-  const [result, setResult] = useState(null); // { status, email }
 
   const todayISO = getTodayISO();
 
@@ -331,7 +330,7 @@ export default function BookDemoPage({ onBack }) {
     setSending(true);
     setServerError("");
     try {
-      setResult(await submitDemoRequest(formData));
+      await submitDemoRequest(formData);
       setSubmitted(true);
     } catch (error) {
       setServerError(error.message);
@@ -1118,27 +1117,13 @@ export default function BookDemoPage({ onBack }) {
               id="demo-success-heading"
               className="mt-5 text-[20px] font-extrabold tracking-tight text-[#064E38] sm:text-[22px]"
             >
-              Your Demo Request Has Been Submitted!
+              Thank You! We&rsquo;ve Received Your Request
             </h2>
 
             <p className="mt-2.5 text-[14px] leading-relaxed text-[#52645e]">
-              Thank you for choosing NidhiPay. Our team will contact you shortly
-              to arrange your personalized walkthrough.
+              Our team will contact you soon to arrange your free NidhiPay demo.
+              We look forward to showing you how it works.
             </p>
-
-            {result?.status === "sent" && (
-              <p className="mt-2.5 text-[13px] leading-relaxed text-[#52645e]">
-                We also sent a link to{" "}
-                <b className="break-all text-[#064E38]">{result.email}</b>. Open
-                it to start your free demo login.
-              </p>
-            )}
-            {result?.status === "already_verified" && (
-              <p className="mt-2.5 text-[13px] leading-relaxed text-[#52645e]">
-                <b className="break-all text-[#064E38]">{result.email}</b>{" "}
-                already has a demo login. Please check your earlier email.
-              </p>
-            )}
 
             <button
               type="button"
